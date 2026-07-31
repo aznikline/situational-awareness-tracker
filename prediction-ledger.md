@@ -1,4 +1,4 @@
-# 预言台账（Prediction Ledger）
+# 预测台账（Prediction Ledger）
 
 *对象：《SITUATIONAL AWARENESS: The Decade Ahead》（Leopold Aschenbrenner，2024-06）*
 *规则：每条预测标注时间锚点、出处（章节:行号，见 `out/*.md`）与截至 2026-07 的验证状态。*

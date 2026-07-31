@@ -1,16 +1,16 @@
-# SITUATIONAL AWARENESS: The Decade Ahead — 双语存档与预言跟踪
+# SITUATIONAL AWARENESS: The Decade Ahead — 双语存档与预测跟踪
 
 [English](README.md) | **中文** | [在线站点](https://aznikline.github.io/situational-awareness-tracker/)
 
-[Leopold Aschenbrenner](https://situational-awareness.ai/leopold-aschenbrenner/) 系列文章《SITUATIONAL AWARENESS: The Decade Ahead》（2024 年 6 月）的**非官方全文双语（EN ↔ 中文）存档**，外加一份**可验证的预言台账**——把文中每一条带时间戳的论断（AGI 时间线、算力建设、安全、地缘）对照公开事实逐一跟踪验证。
+[Leopold Aschenbrenner](https://situational-awareness.ai/leopold-aschenbrenner/) 系列文章《SITUATIONAL AWARENESS: The Decade Ahead》（2024 年 6 月）的**非官方全文双语（EN ↔ 中文）存档**，外加一份**可验证的预测台账**——把文中每一条带时间戳的论断（AGI 时间线、算力建设、安全、地缘）对照公开事实逐一跟踪验证。
 
-> **内容一览：** 9 章英文原文 + 中文全文翻译（逐段交替）、中英对照阅读器、64 条可筛选预言台账（截至 2026-07：11 兑现 / 25 部分 / 2 未兑现 / 26 待验证）、每半年一次的验证流程。
+> **内容一览：** 9 章英文原文 + 中文全文翻译（逐段交替）、中英对照阅读器、64 条可筛选预测台账（截至 2026-07：11 兑现 / 25 部分 / 2 未兑现 / 26 待验证）、每半年一次的验证流程。
 
 ## 功能
 
 - **9 章英文全文**（`out/` + 合并版 `situational-awareness-full.md`），解析自 [situational-awareness.ai](https://situational-awareness.ai/)
 - **9 章中文全文翻译**——逐段交替（EN→ZH），数字/术语/链接原样保留（`translations/`）
-- **预言台账**——49 条原始预测 → 64 条记录，按六组分类（能力时间线、算力与集群、收入与市场、安全与地缘、治理、智能爆炸），附验证状态（`prediction-ledger.md`）
+- **预测台账**——49 条原始预测 → 64 条记录，按六组分类（能力时间线、算力与集群、收入与市场、安全与地缘、治理、智能爆炸），附验证状态（`prediction-ledger.md`）
 - **交互式网站**（Astro + GitHub Pages）：双栏同步阅读（英/中/对照三模式）、可筛选台账 + 搜索、文章图录、检查记录——[在线站点](https://aznikline.github.io/situational-awareness-tracker/)
 - **IIIa 数字深挖**——算力/电力/芯片/收入计算链拆解（`03a-deep-dive.md`，中文）
 - **每半年检查流程**——可观察信号映射 + 逐期记录（`tracking/`）
@@ -41,7 +41,7 @@ npm run preview    # 预览构建产物
 ├── out/                          # 英文原文（9 章 markdown）
 ├── situational-awareness-full.md # 英文合并全文
 ├── translations/                 # 中英逐段对照（9 个 *.zh.md）
-├── prediction-ledger.md          # 64 条预言记录 + 截至 2026-07 状态
+├── prediction-ledger.md          # 64 条预测记录 + 截至 2026-07 状态
 ├── 03a-deep-dive.md              # IIIa 数字深挖（中文）
 ├── tracking/
 │   ├── signals.md                # ⏳ 预测 → 可观察指标映射
