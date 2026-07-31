@@ -4,17 +4,18 @@ import ledger from '../data/ledger.json';
 
 const groups = [...new Set(ledger.map((r) => r.group))];
 const statuses = ['✅', '⚠️', '❌', '⏳'];
+const STATUS_LABEL = { '✅': '已兑现', '⚠️': '部分', '❌': '未兑现', '⏳': '待验证' };
 ---
 <Base title="Prediction Ledger">
   <h1 data-i18n="ledger_title">预言台账</h1>
   <p class="ledger-count" data-i18n="ledger_sub">49 条原始预测 → 64 条记录 · 点击状态筛选 · 支持搜索</p>
-  <p class="ledger-count" data-i18n="ledger_legend">✅ 兑现 · ⚠️ 部分/方向对 · ❌ 未兑现 · ⏳ 未到验证点</p>
+  <p class="legend" data-i18n="ledger_legend">已兑现 · 部分 / 方向对 · 未兑现 · 未到验证点</p>
 
   <div class="ledger-toolbar">
     <div class="status-group" id="statusGroup">
       <button data-status="all" class="active" data-i18n="ledger_filter_all">全部</button>
       {statuses.map((s) => (
-        <button data-status={s}>{s}</button>
+        <button data-status={s}>{STATUS_LABEL[s]}</button>
       ))}
     </div>
     <select class="group-select" id="groupSelect">
@@ -44,14 +45,14 @@ const statuses = ['✅', '⚠️', '❌', '⏳'];
         {ledger.map((r) => {
           const cls = r.status === '✅' ? 'ok' : r.status === '⚠️' ? 'warn' : r.status === '❌' ? 'miss' : 'pending';
           return (
-            <tr data-status={r.status} data-group={r.group} data-text={`${r.prediction} ${r.note}`.toLowerCase()}>
+            <tr data-status={r.status} data-group={r.group} data-text={`${r.prediction} ${r.note}`.replace(/[✅⚠️❌⏳]/g, '').toLowerCase()}>
               <td>{r.id}</td>
               <td>{r.group}</td>
-              <td>{r.prediction}</td>
+              <td>{r.prediction.replace(/[✅⚠️❌⏳]/g, '')}</td>
               <td>{r.anchor}</td>
               <td>{r.source}</td>
-              <td><span class={`badge ${cls}`}>{r.status}</span></td>
-              <td class="ledger-note">{r.note}</td>
+              <td><span class={`badge ${cls}`}>{STATUS_LABEL[r.status]}</span></td>
+              <td class="ledger-note">{r.note.replace(/[✅⚠️❌⏳]/g, '')}</td>
             </tr>
           );
         })}
