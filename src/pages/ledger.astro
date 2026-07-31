@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import ledger from '../data/ledger.json';
+
+const groups = [...new Set(ledger.map((r) => r.group))];
+const statuses = ['✅', '⚠️', '❌', '⏳'];
+---
+<Base title="Prediction Ledger">
+  <h1 data-i18n="ledger_title">预言台账</h1>
+  <p class="ledger-count" data-i18n="ledger_sub">49 条原始预测 → 64 条记录 · 点击状态筛选 · 支持搜索</p>
+  <p class="ledger-count" data-i18n="ledger_legend">✅ 兑现 · ⚠️ 部分/方向对 · ❌ 未兑现 · ⏳ 未到验证点</p>
+
+  <div class="ledger-toolbar">
+    <div class="status-group" id="statusGroup">
+      <button data-status="all" class="active" data-i18n="ledger_filter_all">全部</button>
+      {statuses.map((s) => (
+        <button data-status={s}>{s}</button>
+      ))}
+    </div>
+    <select class="group-select" id="groupSelect">
+      <option value="all">组：全部</option>
+      {groups.map((g) => (
+        <option value={g}>组 {g}（{ledger.filter((r) => r.group === g).length}）</option>
+      ))}
+    </select>
+    <input type="search" id="searchInput" data-i18n="ledger_search_ph" placeholder="搜索预测内容…" />
+    <span class="ledger-count" id="countLabel"></span>
+  </div>
+
+  <div class="ledger-wrap">
+    <table class="ledger">
+      <thead>
+        <tr>
+          <th data-i18n="ledger_col_id">#</th>
+          <th data-i18n="ledger_col_group">组</th>
+          <th data-i18n="ledger_col_prediction">预测</th>
+          <th data-i18n="ledger_col_anchor">时间锚点</th>
+          <th data-i18n="ledger_col_source">出处</th>
+          <th data-i18n="ledger_col_status">状态</th>
+          <th data-i18n="ledger_col_note">备注（截至 2026-07）</th>
+        </tr>
+      </thead>
+      <tbody>
+        {ledger.map((r) => {
+          const cls = r.status === '✅' ? 'ok' : r.status === '⚠️' ? 'warn' : r.status === '❌' ? 'miss' : 'pending';
+          return (
+            <tr data-status={r.status} data-group={r.group} data-text={`${r.prediction} ${r.note}`.toLowerCase()}>
+              <td>{r.id}</td>
+              <td>{r.group}</td>
+              <td>{r.prediction}</td>
+              <td>{r.anchor}</td>
+              <td>{r.source}</td>
+              <td><span class={`badge ${cls}`}>{r.status}</span></td>
+              <td class="ledger-note">{r.note}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    const rows = [...document.querySelectorAll('table.ledger tbody tr')];
+    const statusGroup = document.getElementById('statusGroup');
+    const groupSelect = document.getElementById('groupSelect');
+    const searchInput = document.getElementById('searchInput');
+    const countLabel = document.getElementById('countLabel');
+    let activeStatuses = new Set(['✅', '⚠️', '❌', '⏳']);
+
+    function apply() {
+      const q = searchInput.value.trim().toLowerCase();
+      const g = groupSelect.value;
+      let shown = 0;
+      for (const row of rows) {
+        const okStatus = activeStatuses.has(row.dataset.status);
+        const okGroup = g === 'all' || row.dataset.group === g;
+        const okText = !q || row.dataset.text.includes(q);
+        const show = okStatus && okGroup && okText;
+        row.style.display = show ? '' : 'none';
+        if (show) shown++;
+      }
+      countLabel.textContent = `${shown} / ${rows.length}`;
+    }
+
+    statusGroup.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      const s = btn.dataset.status;
+      if (s === 'all') {
+        activeStatuses = new Set(['✅', '⚠️', '❌', '⏳']);
+        statusGroup.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b.dataset.status === 'all'));
+      } else {
+        if (activeStatuses.has(s)) activeStatuses.delete(s);
+        else activeStatuses.add(s);
+        const all = activeStatuses.size === 4;
+        statusGroup.querySelectorAll('button').forEach((b) => {
+          b.classList.toggle('active', all ? b.dataset.status === 'all' : b.dataset.status === s && activeStatuses.has(s));
+        });
+      }
+      apply();
+    });
+    groupSelect.addEventListener('change', apply);
+    searchInput.addEventListener('input', apply);
+    apply();
+  </script>
+</Base>

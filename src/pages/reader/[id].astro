@@ -1,0 +1,95 @@
+---
+import Base from '../../layouts/Base.astro';
+import chapters from '../../data/chapters.json';
+import { marked } from 'marked';
+
+export function getStaticPaths() {
+  return chapters.map((c) => ({ params: { id: c.id } }));
+}
+
+const { id } = Astro.params;
+const chapter = chapters.find((c) => c.id === id)!;
+const idx = chapters.indexOf(chapter);
+const prev = idx > 0 ? chapters[idx - 1] : null;
+const next = idx < chapters.length - 1 ? chapters[idx + 1] : null;
+
+// 服务端渲染：把每对英/中 markdown 转为 HTML
+const pairsHtml = chapter.pairs.map((p) => ({
+  en: p[0] ? marked.parse(p[0]) : '',
+  zh: p[1] ? marked.parse(p[1]) : '',
+}));
+const base = '/situational-awareness-tracker';
+---
+<Base title={chapter.title_en}>
+  <h1>{chapter.title_en}</h1>
+  <p class="ledger-count">{chapter.title_zh}</p>
+
+  <div class="reader-toolbar">
+    <div class="mode-group" id="modeGroup">
+      <button data-mode="dual" class="active" data-i18n="reader_mode_dual">对照</button>
+      <button data-mode="en" data-i18n="reader_mode_en">英文</button>
+      <button data-mode="zh" data-i18n="reader_mode_zh">中文</button>
+    </div>
+    <div class="reader-nav">
+      {prev && <a href={`${base}/reader/${prev.id}`} data-i18n="reader_prev">上一篇</a>}
+      {next && <a href={`${base}/reader/${next.id}`} data-i18n="reader_next">下一篇</a>}
+    </div>
+  </div>
+
+  <div class="panes" id="panes">
+    <div class="pane pane-en" id="paneEn">
+      <div class="pane-label">English</div>
+      <div class="pane-body">{pairsHtml.map((p) => p.en && <Fragment set:html={p.en} />)}</div>
+    </div>
+    <div class="pane pane-zh" id="paneZh">
+      <div class="pane-label">中文</div>
+      <div class="pane-body">{pairsHtml.map((p) => p.zh && <Fragment set:html={p.zh} />)}</div>
+    </div>
+  </div>
+
+  <script>
+    const paneEn = document.getElementById('paneEn');
+    const paneZh = document.getElementById('paneZh');
+    const panes = document.getElementById('panes');
+    const modeGroup = document.getElementById('modeGroup');
+
+    // 双栏同步滚动（按比例）
+    let syncing = false;
+    function syncRatio(src, dst) {
+      const max = src.scrollHeight - src.clientHeight;
+      if (max <= 0) return;
+      dst.scrollTop = (src.scrollTop / max) * (dst.scrollHeight - dst.clientHeight);
+    }
+    paneEn.addEventListener('scroll', () => { if (!syncing) { syncing = true; syncRatio(paneEn, paneZh); syncing = false; } });
+    paneZh.addEventListener('scroll', () => { if (!syncing) { syncing = true; syncRatio(paneZh, paneEn); syncing = false; } });
+
+    // 三模式切换：dual / en / zh
+    function setMode(mode) {
+      modeGroup.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
+      if (mode === 'dual') {
+        paneEn.style.display = '';
+        paneZh.style.display = '';
+        panes.style.gridTemplateColumns = window.innerWidth > 860 ? '1fr 1fr' : '1fr';
+      } else if (mode === 'en') {
+        paneEn.style.display = '';
+        paneZh.style.display = 'none';
+        panes.style.gridTemplateColumns = '1fr';
+      } else {
+        paneEn.style.display = 'none';
+        paneZh.style.display = '';
+        panes.style.gridTemplateColumns = '1fr';
+      }
+    }
+    modeGroup.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (btn) setMode(btn.dataset.mode);
+    });
+    // 移动端竖屏时 dual 自动堆叠
+    window.addEventListener('resize', () => {
+      const active = modeGroup.querySelector('button.active').dataset.mode;
+      if (active === 'dual') {
+        panes.style.gridTemplateColumns = window.innerWidth > 860 ? '1fr 1fr' : '1fr';
+      }
+    });
+  </script>
+</Base>

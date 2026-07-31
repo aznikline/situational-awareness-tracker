@@ -1,0 +1,70 @@
+---
+import '../styles/global.css';
+interface Props {
+  title?: string;
+}
+const { title } = Astro.props;
+const lang = 'zh'; // SSR 端默认；客户端切换由 i18n.js 处理
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} · SA Tracker` : 'SA Tracker · SITUATIONAL AWARENESS 存档'}</title>
+    <meta name="description" content="SITUATIONAL AWARENESS: The Decade Ahead — archive, bilingual reading, prediction tracking." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔭</text></svg>" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/situational-awareness-tracker/">SA Tracker<small>situational-awareness.ai archive</small></a>
+        <nav class="nav">
+          <a href="/situational-awareness-tracker/" data-i18n="nav_home">首页</a>
+          <a href="/situational-awareness-tracker/reader/01-counting-the-ooms" data-i18n="nav_reader">对照阅读</a>
+          <a href="/situational-awareness-tracker/ledger" data-i18n="nav_ledger">预言台账</a>
+          <a href="/situational-awareness-tracker/deep-dive" data-i18n="nav_deepdive">数字深挖</a>
+          <a href="/situational-awareness-tracker/tracking" data-i18n="nav_tracking">跟踪记录</a>
+        </nav>
+        <button class="lang-btn" id="langToggle" data-i18n="lang_toggle" title="切换语言">EN</button>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <p data-i18n="footer_note">非官方存档，内容版权归 Leopold Aschenbrenner / situational-awareness.ai。验证状态不构成投资建议。</p>
+    </footer>
+    <script>
+      // ---------- i18n：UI 文案切换（localStorage 记忆，默认中文） ----------
+      const dict = {
+        zh: {
+          nav_home: '首页', nav_reader: '对照阅读', nav_ledger: '预言台账',
+          nav_deepdive: '数字深挖', nav_tracking: '跟踪记录', lang_toggle: 'EN',
+          footer_note: '非官方存档，内容版权归 Leopold Aschenbrenner / situational-awareness.ai。验证状态不构成投资建议。',
+        },
+        en: {
+          nav_home: 'Home', nav_reader: 'Reader', nav_ledger: 'Ledger',
+          nav_deepdive: 'Deep Dive', nav_tracking: 'Tracking', lang_toggle: '中',
+          footer_note: 'Unofficial archive; content © Leopold Aschenbrenner / situational-awareness.ai. Not investment advice.',
+        },
+      };
+      const KEY = 'sa-lang';
+      let lang = localStorage.getItem(KEY) || 'zh';
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      function apply() {
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const k = el.dataset.i18n;
+          if (dict[lang] && dict[lang][k]) el.textContent = dict[lang][k];
+        });
+        document.dispatchEvent(new CustomEvent('sa-lang', { detail: lang }));
+      }
+      document.getElementById('langToggle')?.addEventListener('click', () => {
+        lang = lang === 'zh' ? 'en' : 'zh';
+        localStorage.setItem(KEY, lang);
+        apply();
+      });
+      apply();
+    </script>
+  </body>
+</html>
