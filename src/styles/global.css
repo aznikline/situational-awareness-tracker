@@ -171,6 +171,30 @@ footer {
 }
 .reader-nav a:hover { border-color: var(--link); color: var(--link); text-decoration: none; }
 
+/* ---------- figures ---------- */
+.figures { margin: 1.6rem 0 2.2rem; border-top: 1px solid var(--border); padding-top: 1.2rem; }
+.figures-label {
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.9rem;
+}
+.figures-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.4rem; }
+.fig-item { margin: 0; }
+.fig-item img {
+  width: 100%;
+  border: 1px solid var(--border-soft);
+  background: #faf9f7;
+  display: block;
+}
+.fig-item figcaption {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 0.45rem;
+  line-height: 1.5;
+}
+
 .panes { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
 .pane {
   border-top: 3px solid var(--fg-strong);

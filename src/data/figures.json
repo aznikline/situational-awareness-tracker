@@ -1,0 +1,341 @@
+[
+ {
+  "chapter": "00-introduction",
+  "title": "Introduction",
+  "figures": []
+ },
+ {
+  "chapter": "01-counting-the-ooms",
+  "title": "From GPT-4 to AGI",
+  "figures": [
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/base_scaleup.png",
+    "file": "01-counting-the-ooms/01-counting-the-ooms_1.png",
+    "caption": "Rough estimates of past and future scaleup of effective compute (both physical compute and algorithmic efficiencies), based on the public estimates discussed in this piece. As we scale models, they consistently get smarter, and by “counting the OOMs” we get a rough sense of what model intelligence we should expect in the (near) future. (This graph shows only the scaleup in base models; “unhobblings” are not pictured.)",
+    "alt": "",
+    "downloaded": true
+   },
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/gpt2_examples.png",
+    "file": "01-counting-the-ooms/01-counting-the-ooms_2.png",
+    "caption": "Some examples of what people found impressive about GPT-2 at the time. Left: GPT-2 does an ok job on extremely basic reading comprehension questions. Right: In a cherry-picked sample (best of 10 tries), GPT-2 can write a semi-coherent paragraph that says some semi-relevant things about the Civil War.",
+    "alt": "",
+    "downloaded": true
+   },
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/gpt3_examples-1.png",
+    "file": "01-counting-the-ooms/01-counting-the-ooms_3.png",
+    "caption": "Some examples of what people found impressive about GPT-3 at the time. Top: After a simple instruction, GPT-3 can use a made-up word in a new sentence. Bottom-left: GPT-3 can engage in rich storytelling back-and-forth. Bottom-right: GPT-3 can generate some very simple code.",
+    "alt": "",
+    "downloaded": true
+   },
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/gpt4_examples-3.png",
+    "file": "01-counting-the-ooms/01-counting-the-ooms_4.png",
+    "caption": "Some of what people found impressive about GPT-4 when it was released, from the “Sparks of AGI” paper. Top: It’s writing very complicated code (producing the plots shown in the middle) and can reason through nontrivial math problems. Bottom-left: Solving an AP math problem. Bottom-right: Solving a fairly complex coding problem. More interesting excerpts from that exploration of GPT-4’s capabilities here.",
+    "alt": "",
+    "downloaded": true
+   },
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/timeline.png",
+    "file": "01-counting-the-ooms/01-counting-the-ooms_5.png",
+    "caption": "Progress over just four years. Where are you on this line?",
+    "alt": "",
+    "downloaded": true
+   },
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/owid-test-scores-1024x723.png",
+    "file": "01-counting-the-ooms/01-counting-the-ooms_6.png",
+    "caption": "Deep learning systems are rapidly reaching or exceeding human-level in many domains. Graphic: Our World in Data",
+    "alt": "",
+    "downloaded": true
+   },
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/gpt4_exams_updated.png",
+    "file": "01-counting-the-ooms/01-counting-the-ooms_7.png",
+    "caption": "GPT-4 scores on standardized tests. Note also the large jump from GPT-3.5 to GPT-4 in human percentile on these tests, often from well below the median human to the very top of the human range. (And this is GPT-3.5, a fairly recent model released less than a year before GPT-4, not the clunky old elementary-school-level GPT-3 we were talking about earlier!)",
+    "alt": "",
+    "downloaded": true
+   },
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/math2022.png",
+    "file": "01-counting-the-ooms/01-counting-the-ooms_8.png",
+    "caption": "Gray: Professional forecasts, made in August 2021, for June 2022 performance on the MATH benchmark (difficult mathematics problems from high-school math competitions). Red star: actual state-of-the-art performance by June 2022, far exceeding even the upper range forecasters gave. The median ML researcher was even more pessimistic.",
+    "alt": "",
+    "downloaded": true
+   },
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/gpqa_examples.png",
+    "file": "01-counting-the-ooms/01-counting-the-ooms_9.png",
+    "caption": "Example GPQA questions. Models are already better at this than I am, and we’ll probably crack expert-PhD-level soon…",
+    "alt": "",
+    "downloaded": true
+   },
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/sora_scaling.png",
+    "file": "01-counting-the-ooms/01-counting-the-ooms_10.png",
+    "caption": "The effects of scaling compute, in the example of OpenAI Sora.",
+    "alt": "",
+    "downloaded": true
+   },
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/compute_long_run_trend_updated.png",
+    "file": "01-counting-the-ooms/01-counting-the-ooms_11.png",
+    "caption": "Training compute of notable deep learning models over time. Source: Epoch AI",
+    "alt": "",
+    "downloaded": true
+   },
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/stacked_compute.png",
+    "file": "01-counting-the-ooms/01-counting-the-ooms_12.png",
+    "caption": "",
+    "alt": "",
+    "downloaded": true
+   },
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/math_inference_cost.png",
+    "file": "01-counting-the-ooms/01-counting-the-ooms_13.png",
+    "caption": "Rough estimate on relative inference cost of attaining ~50% MATH performance.12",
+    "alt": "",
+    "downloaded": true
+   },
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/pareto_frontiers_imagenet_epoch.png",
+    "file": "01-counting-the-ooms/01-counting-the-ooms_14.png",
+    "caption": "We can measure algorithmic progress: how much less compute is needed in 2021 compared to 2012 to train a model with the same performance? We see a trend of ~0.5 OOMs/yr of algorithmic efficiency. Source: Erdil and Besiroglu 2022.",
+    "alt": "",
+    "downloaded": true
+   },
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/llm_efficiency_epoch-1.png",
+    "file": "01-counting-the-ooms/01-counting-the-ooms_15.png",
+    "caption": "Estimates by Epoch AI of algorithmic efficiencies in language modeling. Their estimates suggest we’ve made ~4 OOMs of efficiency gains in 8 years.",
+    "alt": "",
+    "downloaded": true
+   },
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/stacked_compute_algos.png",
+    "file": "01-counting-the-ooms/01-counting-the-ooms_16.png",
+    "caption": "",
+    "alt": "",
+    "downloaded": true
+   },
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/metr_gains_over_time.png",
+    "file": "01-counting-the-ooms/01-counting-the-ooms_17.png",
+    "caption": "Performance on METR’s agentic tasks, over time via better unhobbling. Source: Model Evaluation and Threat Research",
+    "alt": "",
+    "downloaded": true
+   },
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/stacked_compute_algos_unhobbling.png",
+    "file": "01-counting-the-ooms/01-counting-the-ooms_18.png",
+    "caption": "",
+    "alt": "",
+    "downloaded": true
+   },
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/test_time_tradeoff_go_jones2021-1024x811.png",
+    "file": "01-counting-the-ooms/01-counting-the-ooms_19.png",
+    "caption": "Jones (2021): A smaller model can do as well as a much larger model at the game of Hex if you give it more test-time compute (“more time to think”). In this domain, they find that one can spend ~1.2 OOMs more compute at test-time to get performance equivalent to a model with ~1 OOMs more training compute.",
+    "alt": "",
+    "downloaded": true
+   },
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/devin.gif",
+    "file": "01-counting-the-ooms/01-counting-the-ooms_20.png",
+    "caption": "A very early peek at what this might look like is Devin, an early prototype of unlocking the “agency-overhang”/”test-time compute overhang” on models on the path to creating a fully automated software engineer. I don’t know how well Devin works in practice, and this demo is still very limited compared to what proper chatbot → agent unhobbling would yield, but it’s a useful teaser of the sort of thing coming soon.",
+    "alt": "",
+    "downloaded": true
+   },
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/overview_ooms_gpt2togpt4.png",
+    "file": "01-counting-the-ooms/01-counting-the-ooms_21.png",
+    "caption": "Summary of the estimates on drivers of progress in the four years preceding GPT-4, and what we should expect in the four years following GPT-4.",
+    "alt": "",
+    "downloaded": true
+   },
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/overview_ooms_2023to2027.png",
+    "file": "01-counting-the-ooms/01-counting-the-ooms_22.png",
+    "caption": "Summary of the estimates on drivers of progress in the four years preceding GPT-4, and what we should expect in the four years following GPT-4.",
+    "alt": "",
+    "downloaded": true
+   },
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/overview_counting_the_ooms.png",
+    "file": "01-counting-the-ooms/01-counting-the-ooms_23.png",
+    "caption": "Summary of counting the OOMs.",
+    "alt": "",
+    "downloaded": true
+   },
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/gan_progress-1.jpeg",
+    "file": "01-counting-the-ooms/01-counting-the-ooms_24.jpeg",
+    "caption": "GPT-4 is just the beginning—where will we be four years later? Do not make the mistake of underestimating the rapid pace of deep learning progress (as illustrated by progress in GANs).",
+    "alt": "",
+    "downloaded": true
+   },
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/this_decade_or_bust-1024x790.png",
+    "file": "01-counting-the-ooms/01-counting-the-ooms_25.png",
+    "caption": "We’ve been racing through the OOMs this decade; after the early 2030s, we will face a slow slog.",
+    "alt": "",
+    "downloaded": true
+   }
+  ]
+ },
+ {
+  "chapter": "02-intelligence-explosion",
+  "title": "Intelligence Explosion",
+  "figures": [
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/intelligence_explosion.png",
+    "file": "02-intelligence-explosion/02-intelligence-explosion_1.png",
+    "caption": "Automated AI research could accelerate algorithmic progress, leading to 5+ OOMs of effective compute gains in a year. The AI systems we’d have by the end of an intelligence explosion would be vastly smarter than humans.",
+    "alt": "",
+    "downloaded": true
+   },
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/gif-compressed-300x169.gif",
+    "file": "02-intelligence-explosion/02-intelligence-explosion_2.png",
+    "caption": "Beating Minecraft in 20 seconds. (If you have no idea what’s going on in this video, you’re in good company; even most normal players of Minecraft have almost no clue what’s going on.)",
+    "alt": "",
+    "downloaded": true
+   },
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/wbw_explosion.png",
+    "file": "02-intelligence-explosion/02-intelligence-explosion_3.png",
+    "caption": "What does it feel like to stand here? Illustration from Wait But Why/Tim Urban.",
+    "alt": "",
+    "downloaded": true
+   },
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/explosive_growth_broadening-1.png",
+    "file": "02-intelligence-explosion/02-intelligence-explosion_4.png",
+    "caption": "Explosive growth starts in the narrower domain of AI R&amp;D; as we apply superintelligence to R&amp;D in other fields, explosive growth will broaden.",
+    "alt": "",
+    "downloaded": true
+   }
+  ]
+ },
+ {
+  "chapter": "03a-trillion-dollar-cluster",
+  "title": "Trillion-Dollar Cluster",
+  "figures": [
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/trillion_dollar_cluster-1024x585.png",
+    "file": "03a-trillion-dollar-cluster/03a-trillion-dollar-cluster_1.png",
+    "caption": "The trillion-dollar cluster. Credit: DALLE.",
+    "alt": "",
+    "downloaded": true
+   },
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/nvida_datacenter_revenue.png",
+    "file": "03a-trillion-dollar-cluster/03a-trillion-dollar-cluster_2.png",
+    "caption": "Quarterly Nvidia datacenter revenue. Plot by Thomas Woodside.",
+    "alt": "",
+    "downloaded": true
+   },
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/big_tech_capex.jpg",
+    "file": "03a-trillion-dollar-cluster/03a-trillion-dollar-cluster_3.jpg",
+    "caption": "Big tech capex is growing extremely rapidly since ChatGPT unleashed the AI boom. Graphic source.",
+    "alt": "",
+    "downloaded": true
+   },
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/us_power-1024x790.png",
+    "file": "03a-trillion-dollar-cluster/03a-trillion-dollar-cluster_4.png",
+    "caption": "Comparing trends on total US electricity production to our rough back of the envelope estimates on AI electricity demands.",
+    "alt": "",
+    "downloaded": true
+   }
+  ]
+ },
+ {
+  "chapter": "03b-lock-down-the-labs",
+  "title": "Lock Down the Labs",
+  "figures": [
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/szilard.jpeg",
+    "file": "03b-lock-down-the-labs/03b-lock-down-the-labs_1.jpeg",
+    "caption": "Leo Szilard.",
+    "alt": "",
+    "downloaded": true
+   },
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/secrecy_billboard.webp",
+    "file": "03b-lock-down-the-labs/03b-lock-down-the-labs_2.webp",
+    "caption": "A billboard at the Oak Ridge, Tennessee uranium enrichment facilities, 1943.",
+    "alt": "",
+    "downloaded": true
+   }
+  ]
+ },
+ {
+  "chapter": "03c-superalignment",
+  "title": "Superalignment",
+  "figures": [
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/superalignment.png",
+    "file": "03c-superalignment/03c-superalignment_1.png",
+    "caption": "Aligning AI systems via human supervision (as in RLHF) won’t scale to superintelligence. Based on illustration from &#8220;Weak-to-strong generalization&#8220;.",
+    "alt": "",
+    "downloaded": true
+   },
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/roger_grosse_alignment.png",
+    "file": "03c-superalignment/03c-superalignment_2.png",
+    "caption": "Roger Grosse (Professor at the University of Toronto)",
+    "alt": "",
+    "downloaded": true
+   },
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/alignment_intelligence_explosion-1.png",
+    "file": "03c-superalignment/03c-superalignment_3.png",
+    "caption": "The intelligence explosion makes superalignment incredibly hair-raising.",
+    "alt": "",
+    "downloaded": true
+   }
+  ]
+ },
+ {
+  "chapter": "03d-free-world-must-prevail",
+  "title": "Free World",
+  "figures": [
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/us_china_power-1024x802.png",
+    "file": "03d-free-world-must-prevail/03d-free-world-must-prevail_1.png",
+    "caption": "The AI power buildout for 2030 seems much more doable for China than the US. Based on earlier estimates from Racing to the Trillion-Dollar Cluster.",
+    "alt": "",
+    "downloaded": true
+   }
+  ]
+ },
+ {
+  "chapter": "04-the-project",
+  "title": "The Project",
+  "figures": [
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/oppenheimer_groves.jpeg",
+    "file": "04-the-project/04-the-project_1.jpeg",
+    "caption": "Oppenheimer and Groves.",
+    "alt": "",
+    "downloaded": true
+   },
+   {
+    "src": "https://situational-awareness.ai/wp-content/uploads/2024/06/atomic_scientists.jpg",
+    "file": "04-the-project/04-the-project_2.jpg",
+    "caption": "Reunion of atomic scientists on the fourth anniversary of the first controlled nuclear fission reaction at UChicago.",
+    "alt": "",
+    "downloaded": true
+   }
+  ]
+ },
+ {
+  "chapter": "05-parting-thoughts",
+  "title": "Parting Thoughts",
+  "figures": []
+ }
+]
